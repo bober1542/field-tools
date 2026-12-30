@@ -8,6 +8,8 @@ These are self-initiated, AI-assisted examples based on fictional briefs.
 
 [**Retail interior**](../store/) · The Brisant watch boutique and its glass display case
 
+[**BRUMA coffee packaging**](../bruma/) · Two cylindrical wraps, round seals and a 3D shelf view
+
 [**Editorial design**](../print/) · A four-page photography guide in English and Russian
 
 [**GLB downloads**](../products/) · Cardholder and watch models with close-ups and technical checks
@@ -62,3 +64,5 @@ Four reactions from an axolotl learning algebra. This is a concept sheet generat
 Three fictional identities with a single-color symbol for each. The road takes a turn through the driving school’s initial, the analytics symbol uses concentric arcs and the coffee cup doubles as a sunrise. The marks and lettering use editable vector paths.
 
 ![Three vector identities for a driving school, analytics product and café](./identity-studies.svg)
+
+[![BRUMA Cima and Valle coffee tins in an original studio scene](../bruma/tins.jpg)](../bruma/)

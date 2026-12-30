@@ -55,6 +55,7 @@ The build produces `Catalog-Match.html` with the CSS and JavaScript embedded. No
 - [Seven days of Bitcoin subsidies](./blocks/) shows how 977 block records translate into a daily chart. Check each square against the CSV or rerun the height checks with Python.
 - [Who hires AI agents on MoltJobs?](./agent-jobs/) separates outside demand from platform programs, with a chart, public data snapshot and reproducible calculation.
 - [Checking a Bitcoin invoice on Testnet4](./receipt/) demonstrates a two-output matching bug with a public fixture, a read-only Node.js example and 12 offline tests.
+- [BRUMA coffee packaging](./bruma/) shows two illustrated wraps and matching lid seals on 3D tins.
 - [A four-page photography guide](./print/) illustrates three product shots with watch renders, a lighting diagram and a checklist in English and Russian.
 - [Brisant, a watch boutique](./store/) shows a retail interior and a close view of the glass display case in the same Blender scene.
 - [Vela, an interactive apartment tour](https://field-tools-apartment-tour.charmingmite32.chatgpt.site) lets you explore four rooms, move between them on a floor plan and compare daylight with dusk.
