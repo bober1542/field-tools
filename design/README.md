@@ -6,6 +6,8 @@ These are self-initiated, AI-assisted examples based on fictional briefs.
 
 [**Brisant · Étude 38**](../brisant/) · Watch renders and an [interactive product viewer](https://field-tools-brisant.charmingmite32.chatgpt.site)
 
+[**Retail interior**](../store/) · The Brisant watch boutique and its glass display case
+
 [**GLB downloads**](../products/) · Cardholder and watch models with close-ups and technical checks
 
 ## Parcel Leap
