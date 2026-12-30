@@ -2,7 +2,9 @@
 
 Compare two supplier price lists by SKU before importing a new catalog. Inspect changes, identify duplicate records and export a review sheet for your team. The comparison runs in your browser and uses no external libraries or network requests.
 
-[**Open the live demo**](https://field-tools-catalog-match.charmingmite32.chatgpt.site) · [Download the source ZIP](https://github.com/bober1542/field-tools/archive/refs/heads/main.zip)\n\n**Try it in a minute**
+[**Open the live demo**](https://field-tools-catalog-match.charmingmite32.chatgpt.site) · [Download the source ZIP](https://github.com/bober1542/field-tools/archive/refs/heads/main.zip)
+
+**Try it in a minute**
 
 1. Open the live demo or download the ZIP, extract it and open `index.html` in a recent browser. Switch between English and Russian in the top bar.
 2. Select **Review** in the sample. Open **Duplicate SKU** for `TR-070`. The current list has two prices, 33 and 39. The app preserves both source records and leaves the price difference blank.
@@ -32,7 +34,9 @@ Select a status to see both source records. Record numbers start at one after th
 
 The UTF-8 export includes the filtered results across all pages, source record numbers, original prices and the signed difference. Import the SKU column as text to preserve leading zeroes in a spreadsheet. Formula-like text is prefixed with an apostrophe in the exported CSV.
 
-Built as a demonstration with AI assistance. The sample data is synthetic. Please use made-up examples when opening a public issue about a different supplier format.\n\n## Development
+This demo was built with Codex. Please use fictional examples if you open an issue to request support for another supplier format.
+
+## Development
 
 Node.js 20+ is enough to run the tests or create an optional offline HTML file.
 
