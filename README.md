@@ -2,9 +2,9 @@
 
 Compare two supplier price lists by SKU before importing a new catalog. Inspect changes, identify duplicate records and export a review sheet for your team. The comparison runs in your browser and uses no external libraries or network requests.
 
-**Try it in a minute**
+[**Open the live demo**](https://field-tools-catalog-match.charmingmite32.chatgpt.site) · [Download the source ZIP](https://github.com/bober1542/field-tools/archive/refs/heads/main.zip)\n\n**Try it in a minute**
 
-1. Download this repository as a ZIP and extract it. Open `index.html` in a recent browser. Switch between English and Russian in the top bar.
+1. Open the live demo or download the ZIP, extract it and open `index.html` in a recent browser. Switch between English and Russian in the top bar.
 2. Select **Review** in the sample. Open **Duplicate SKU** for `TR-070`. The current list has two prices, 33 and 39. The app preserves both source records and leaves the price difference blank.
 3. Select **Changed** and sort **Change**. `CH-203` fell by 17.00 and `LT-012` rose by 7.50. **Export CSV** saves all four changed items.
 4. Choose or drop a previous and current file. Picking the first file clears both demo inputs. Use **Map columns** to assign identifiers, prices and optional names. **Restore demo** clears local selections.
