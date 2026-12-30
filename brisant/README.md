@@ -2,9 +2,11 @@
 
 A fictional 38 mm dress watch with a small seconds hand at six. Three dial finishes share one case. Follow the moving line of light across the edge of the steel to see where the polished bevel meets the brushed side.
 
-[**Download the interactive viewer**](https://raw.githubusercontent.com/bober1542/field-tools/main/brisant/Brisant-38.zip) · ZIP, 1.9 MiB · [More visual work](../design/)
+[**Rotate the watch**](https://field-tools-brisant.charmingmite32.chatgpt.site) · [**Watch the 7-second film**](https://raw.githubusercontent.com/bober1542/field-tools/main/brisant/brisant.mp4) · [Download the lightweight GLB](../products/)
 
-Extract the single HTML file and open it in a recent browser. Drag the case or use the arrow controls, select a finish and switch to **Crown** to see the raised wave emblem. **Studio images** shows all four Cycles frames and opens automatically if the browser lacks WebGL 2 or cannot unpack the model. The viewer works offline without an install.
+[Download the offline viewer](https://raw.githubusercontent.com/bober1542/field-tools/main/brisant/Brisant-38.zip) · ZIP, 1.9 MiB · [More visual work](../design/)
+
+Open the live viewer or extract the single HTML file from the ZIP and open it in a recent browser. Drag the case or use the arrow controls, select a finish and switch to **Crown** to see the raised wave emblem. **Studio images** shows all four Cycles frames and opens automatically if the browser lacks WebGL 2 or cannot unpack the model. The viewer works offline without an install.
 
 | [Tide blue](./tide.jpg) | [Applied markers](./dial.jpg) |
 |:---:|:---:|
@@ -18,4 +20,6 @@ I built the case, dial, hands, crown and stitched straps in Blender with Python.
 
 The viewer draws the mesh exported from the same scene. A compact binary layout holds positions, normals and material IDs, and a WebGL 2 shader shades the steel, leather and dial in real time. The hands move independently of the case. The three finishes reuse the geometry.
 
-This independent study used AI assistance for procedural modelling, camera planning, code and quality checks. The stills are renders of the 3D scene.
+The vertical film moves from a dial close-up to the winding crown and small seconds hand, then pulls back for a full view. It combines 168 Cycles frames at 24 fps with an original sound edit. The linked MP4 is a web preview.
+
+This independent study used AI assistance for procedural modelling, camera planning, code, sound effects and quality checks. The stills are renders of the 3D scene.

@@ -2,9 +2,11 @@
 
 These are self-initiated, AI-assisted examples based on fictional briefs.
 
-**Video previews** · [Parcel Leap, 9.5 s](https://raw.githubusercontent.com/bober1542/field-tools/main/design/parcel-leap.mp4) · [Frameway, 18 s](https://raw.githubusercontent.com/bober1542/field-tools/main/design/frameway.mp4) · [Vela, 16 s](https://raw.githubusercontent.com/bober1542/field-tools/main/design/vela.mp4)
+**Video previews** · [Brisant, 7 s](https://raw.githubusercontent.com/bober1542/field-tools/main/brisant/brisant.mp4) · [Parcel Leap, 9.5 s](https://raw.githubusercontent.com/bober1542/field-tools/main/design/parcel-leap.mp4) · [Frameway, 18 s](https://raw.githubusercontent.com/bober1542/field-tools/main/design/frameway.mp4) · [Vela, 16 s](https://raw.githubusercontent.com/bober1542/field-tools/main/design/vela.mp4)
 
-[**Brisant · Étude 38**](../brisant/) · Watch renders and an interactive product viewer
+[**Brisant · Étude 38**](../brisant/) · Watch renders and an [interactive product viewer](https://field-tools-brisant.charmingmite32.chatgpt.site)
+
+[**GLB downloads**](../products/) · Cardholder and watch models with close-ups and technical checks
 
 ## Parcel Leap
 
