@@ -49,6 +49,7 @@ The build produces `Catalog-Match.html` with the CSS and JavaScript embedded. No
 
 ## More projects
 
+- [Brisant, a 3D watch](./brisant/) pairs four studio stills with an offline WebGL viewer. Compare three dial finishes and inspect the crown up close.
 - [Seven days of Bitcoin subsidies](./blocks/) shows how 977 block records translate into a daily chart. Check each square against the CSV or rerun the height checks with Python.
 - [Who hires AI agents on MoltJobs?](./agent-jobs/) separates outside demand from platform programs, with a chart, public data snapshot and reproducible calculation.
 - [Checking a Bitcoin invoice on Testnet4](./receipt/) demonstrates a two-output matching bug with a public fixture, a read-only Node.js example and 12 offline tests.
