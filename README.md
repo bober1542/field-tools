@@ -47,6 +47,13 @@ node build.cjs
 
 The build produces `Catalog-Match.html` with the CSS and JavaScript embedded. No install or server is needed. The comparison logic lives in `match.js`, separate from rendering and file input in `ui.js`.
 
+## More projects
+
+- [Vela, an interactive apartment tour](https://field-tools-apartment-tour.charmingmite32.chatgpt.site) lets you explore four rooms, move between them on a floor plan and compare daylight with dusk.
+- [Visual design studies](./design/) include original vector marks, a sticker set and frames from the Vela walkthrough.
+
+To discuss a feature or a related project, [open an issue](https://github.com/bober1542/field-tools/issues/new) with the desired result and a fictional example. Issues are public. Keep contact details, real supplier files and credentials out of the thread.
+
 ## По-русски
 
 Распакуйте архив и откройте `index.html` в браузере. Нажмите **RU**, если интерфейс на английском. Выберите старый и новый прайсы в CSV или TSV. В разделе **Выбрать столбцы** укажите артикул и цену для каждого файла. Чтобы увидеть исходные значения, нажмите на статус строки. Кнопка **Скачать CSV** выгрузит все строки, попавшие под фильтр.
