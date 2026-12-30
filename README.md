@@ -49,6 +49,7 @@ The build produces `Catalog-Match.html` with the CSS and JavaScript embedded. No
 
 ## More projects
 
+- [Checking a Bitcoin invoice on Testnet4](./receipt/) demonstrates a two-output matching bug with a public fixture, a read-only Node.js example and 12 offline tests.
 - [Vela, an interactive apartment tour](https://field-tools-apartment-tour.charmingmite32.chatgpt.site) lets you explore four rooms, move between them on a floor plan and compare daylight with dusk.
 - [Visual design studies](./design/) include original vector marks, a sticker set and frames from the Vela walkthrough.
 
