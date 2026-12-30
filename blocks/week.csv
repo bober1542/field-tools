@@ -1,0 +1,8 @@
+day_utc,first_height,last_height,blocks,subsidy_btc,block_list
+2026-12-23,981246,981362,117,365.625,https://blockchain.info/blocks/1798070400000?format=json
+2026-12-24,981363,981487,125,390.625,https://blockchain.info/blocks/1798156800000?format=json
+2026-12-25,981488,981612,125,390.625,https://blockchain.info/blocks/1798243200000?format=json
+2026-12-26,981613,981756,144,450.000,https://blockchain.info/blocks/1798329600000?format=json
+2026-12-27,981757,981907,151,471.875,https://blockchain.info/blocks/1798416000000?format=json
+2026-12-28,981908,982078,171,534.375,https://blockchain.info/blocks/1798502400000?format=json
+2026-12-29,982079,982222,144,450.000,https://blockchain.info/blocks/1798588800000?format=json
