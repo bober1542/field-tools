@@ -8,6 +8,8 @@ These are self-initiated, AI-assisted examples based on fictional briefs.
 
 [**Retail interior**](../store/) · The Brisant watch boutique and its glass display case
 
+[**Editorial design**](../print/) · A four-page photography guide in English and Russian
+
 [**GLB downloads**](../products/) · Cardholder and watch models with close-ups and technical checks
 
 ## Parcel Leap
@@ -40,6 +42,14 @@ The landscape and portrait shots come from the same 3D model. The vertical versi
 
 [![The living room in daylight and at dusk beside a vertical view of the study](./vela-overview.jpg)](https://field-tools-apartment-tour.charmingmite32.chatgpt.site)
 
+
+## Product animation
+
+[**Brisant, 7 seconds**](https://raw.githubusercontent.com/bober1542/field-tools/main/brisant/brisant.mp4) · [Rotate the watch](https://field-tools-brisant.charmingmite32.chatgpt.site)
+
+The moving highlight reveals the bevel as the watch turns. Here is frame 168 with two views of the underlying geometry. The technical views omit the crystal and backdrop so the edges around the hands stay visible.
+
+[![A rendered watch beside its clay model and wireframe](../brisant/wireframe.jpg)](../brisant/)
 
 ## Study breaks
 

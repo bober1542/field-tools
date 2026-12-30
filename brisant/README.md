@@ -14,6 +14,14 @@ Open the live viewer or extract the single HTML file from the ZIP and open it in
 | [**Dune ivory**](./dune.jpg) | [**Signed crown**](./crown.jpg) |
 | [![Light dial with a dark strap and gold indices](./dune.jpg)](./dune.jpg) | [![Fluting around the wave emblem on the winding crown](./crown.jpg)](./crown.jpg) |
 
+## Inside the last shot
+
+Frame 168, the clay model and the mesh share a camera angle. The latter two views hide the glass and the backdrop to show how the dial is built.
+
+![Last frame of the animation, clay model and wireframe](./wireframe.jpg)
+
+The [photography guide](../print/) pairs these studio studies with a lighting diagram and a checklist in English and Russian.
+
 ## From the studio to the browser
 
 I built the case, dial, hands, crown and stitched straps in Blender with Python. Each of the four 1344 × 1680 stills uses Cycles. Large light panels set the main reflections, narrow strips trace the bevels and dark flags separate neighbouring polished surfaces. The crystal uses a light reflection layer to keep the fine dial lettering legible.
