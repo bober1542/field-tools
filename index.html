@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare old and new supplier price lists by SKU and export a reviewable CSV. The comparison runs in your browser.">
+<title>Catalog Match · Field Tools</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232541a6'/%3E%3Cpath d='M8 9h16M8 16h10M8 23h6' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="match.js"></script><script defer src="ui.js"></script>
+</head>
+<body>
+<noscript>Catalog Match needs JavaScript to compare files in your browser.</noscript>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v6h5M8 12h8m-8 4h8m-5-4v7"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="local" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 21h10m-5-4v4m-3-11 2 2 4-4"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+</svg>
+<header><div class="wrap line">
+  <div class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#2541a6"/><path d="M8 10h18M8 17h12M8 24h7" stroke="white" stroke-width="4"/></svg>Field Tools</div>
+  <div class="line tools"><a href="https://github.com/damirvaliullin2024-png/field-tools" rel="noreferrer" target="_blank" data-t="source">Source code</a><button id="lang">RU</button></div>
+</div></header>
+<main class="wrap">
+  <section class="intro line">
+    <div><h1 data-t="title">Catalog Match</h1><p data-t="lead">Compare supplier prices by SKU. See what needs attention before you import.</p></div>
+    <button id="export" class="primary"><svg class="icon" aria-hidden="true"><use href="#save"/></svg><span data-t="download">Export CSV</span></button>
+  </section>
+  <div class="line sub"><span class="privacy"><svg class="icon" aria-hidden="true"><use href="#local"/></svg><span data-t="local">Files stay in this browser</span></span>
+    <button class="link" id="sample" data-t="reset">Restore demo</button></div>
+  <div class="pair" id="files"></div>
+  <div class="line settings"><div class="line toggles"><label><input id="fold" type="checkbox"> <span data-t="fold">Ignore SKU letter case</span></label>
+    <button id="setup" aria-expanded="false" aria-controls="maps" class="link" data-t="setup">Map columns</button></div>
+    <span class="demo" id="mode"></span>
+  </div>
+  <div class="pair" id="maps" hidden></div>
+  <div role="alert" id="warn" hidden></div>
+  <section class="panel">
+    <div id="counts" class="counts" role="group" aria-label="Status filters"></div>
+    <div class="line filters">
+      <label id="find"><svg class="icon" aria-hidden="true"><use href="#search"/></svg><input id="searchBox" aria-label="Search" type="search" placeholder="Search SKU or product"></label>
+      <span class="quantity" id="quantity" role="status"></span>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>SKU</th><th data-t="product">Product</th><th data-t="old">Previous</th><th data-t="now">Current</th><th><button id="sort" class="link" data-t="diff">Change</button></th><th data-t="status">Status</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table></div>
+    <div class="line end"><span id="pager"></span><div class="line tools"><button id="back" data-t="back">Previous</button><button id="next" data-t="next">Next</button></div></div>
+  </section>
+  <details><summary data-t="how">File requirements and review rules</summary>
+    <p data-t="notes"></p><p data-t="notes2"></p>
+    <button id="examples" class="link" data-t="example">Download a sample price list</button>
+  </details>
+  <footer class="line"><span data-t="credit">Field Tools · Interactive demo</span><a id="contact" href="https://github.com/damirvaliullin2024-png/field-tools/issues/new" rel="noreferrer" target="_blank" data-t="ask">Suggest a feature</a></footer>
+</main>
+<dialog id="detail" aria-labelledby="issue"><div class="line"><strong id="issue"></strong><button id="close" data-t="close">Close</button></div><div id="records"></div></dialog>
+</body>
+</html>
