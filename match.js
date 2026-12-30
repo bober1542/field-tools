@@ -5,7 +5,7 @@
   const names={
     sku:/^(sku|id|item( ?(id|code|no))?|code|part ?number|product ?(id|code)|артикул|код( товара)?|номенклатура)$/i,
     title:/^(item( name)?|product( name)?|name|description|title|название|товар|наименование( товара)?|описание)$/i,
-    price:/^(price|value|amount|unit (cost|price)|cost|msrp|retail|usd|цена( за штуку)?|стоимость)([ ]?(usd|eur|руб\.?|₽|€|\$))?$/i
+    price:/^(price|value|amount|unit (cost|price)|cost|msrp|retail|usd|цена( за штуку)?|стоимость)([ ]?(usd|eur|rub|руб\.?|₽|€|\$))?$/i
   };
   function parse(input, delimiter) {
     let s=String(input).replace(/^\ufeff/,"").replace(/\r\n?/g,"\n");
@@ -39,12 +39,23 @@
     }
     if(quoted)throw Error('quote:'+start);
     if(rows.length<2||rows[0].length<2)throw Error('empty');
-    let header=rows.shift(), map={};
-    for(const k of Object.keys(names))map[k]=header.findIndex(h=>names[k].test(h.replace(/[_-]/g," ").replace(/\s+/g," ")));
-    const sku=header.findIndex(h=>/^(sku|артикул)$/i.test(h));
-    if(sku>=0)map.sku=sku;
+    const header=rows.shift();
+    const normalized=header.map(h=>h.replace(/[_-]/g," ").replace(/\s+/g," ").trim());
+    const matches=pattern=>normalized.flatMap((h,k)=>pattern.test(h)?[k]:[]);
+    const explicit=matches(/^(sku|артикул)$/i);
+    const candidates={
+      sku:explicit.length?explicit:matches(names.sku),
+      price:matches(names.price),
+      title:matches(names.title)
+    };
+    // Do not guess which price or identifier a supplier intended.
+    const map={}, ambiguous=[];
+    for(const [key,columns] of Object.entries(candidates)){
+      map[key]=columns.length===1?columns[0]:-1;
+      if(columns.length>1)ambiguous.push(key);
+    }
     if(map.title===map.sku || map.title===map.price)map.title=-1;
-    return {header,rows,map,delimiter};
+    return {header,rows,map,delimiter,ambiguous};
   }
   // Only accept unambiguous amounts. Keep identifiers as strings, including leading zeroes.
   function cents(raw){

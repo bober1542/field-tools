@@ -28,12 +28,14 @@
     close:['Close','Закрыть'], demo:['Sample data','Демо-данные'],live:['Your files','Ваши файлы'],
     before:['Previous list','Старый прайс'],after:['Current list','Новый прайс'],
     pick:['Choose CSV','Выбрать CSV'],replace:['Replace','Заменить'],drop:['Drop a CSV here','Перетащите CSV сюда'],
-    records:['records','строк'],none:['Select column','Выберите столбец'], optional:['Optional','Необязательно'],
+    record:['record','строка'],few:['records','строки'],records:['records','строк'],
+    none:['Select column','Выберите столбец'], optional:['Optional','Необязательно'],
     sku:['SKU','Артикул'],price:['Unit price','Цена'], all:['All items','Все позиции'],changed:['Changed','Изменения'],
     new:['Added','Добавлены'],removed:['Removed','Удалены'],same:['No change','Без изменений'],review:['Review','Проверить'],
     missing:['Missing SKU','Нет артикула'],duplicate:['Duplicate SKU','Дубль артикула'],invalid:['Invalid price','Ошибка цены'],
     search:['Search SKU or product','Поиск по артикулу или товару'], of:['of','из'],clear:['Clear filters','Сбросить фильтры'],
     nothing:['No matching items','Ничего не найдено'],waiting:['Select both lists to compare prices.','Для сравнения выберите оба файла.'],
+    multi:['Several columns match. Choose the correct column by number.','Подходит несколько столбцов. Выберите нужный по номеру.'],
     mapping:['Select distinct SKU and price columns in each file. Product name is optional.','Укажите разные столбцы артикула и цены для каждого файла. Название необязательно.'],
     currency:['Different currencies detected. Use a single currency for both lists.','Обнаружены разные валюты. Используйте одну валюту в обоих прайсах.'],
     size:['Choose a file up to 8 MB.','Выберите файл до 8 МБ.'],
@@ -60,6 +62,10 @@
   const product = row => demo && lang ? translate[row.id] || row.name : row.name;
   const locale = () => lang ? 'ru-RU' : 'en-US';
   const number = n => n.toLocaleString(locale());
+  const recordCount = n => {
+    const form = new Intl.PluralRules(locale()).select(n);
+    return number(n)+' '+t(form==='one'?'record':form==='few'?'few':'records');
+  };
   const amount = n => n == null ? '—' : (n/100).toLocaleString(locale(),{minimumFractionDigits:2,maximumFractionDigits:2});
   const sideName = i => t(sides[i]);
   function fileIcon(){
@@ -78,7 +84,7 @@
       const input=el('input'); input.type='file'; input.hidden=true; input.accept='.csv,.tsv,.txt';
       input.onchange=()=>read(i,input.files[0]);
       const label=el('span','filetag',sideName(i));
-      if(file)label.append(el('span','nrows',' · '+number(file.rows.length)+' '+t('records')));
+      if(file)label.append(el('span','nrows',' · '+recordCount(file.rows.length)));
       text.append(label,el('strong','filename',pending[i]?t('loading'):file?.filename||t('drop')));
       btn.append(fileIcon(),text,el('span','action',t(!demo&&file?'replace':'pick')));
       btn.onclick=()=>input.click();
@@ -95,7 +101,8 @@
           select.append(new Option(t(key==='title'?'optional':'none'),'-1'));
           file.header.forEach((value,k)=>select.append(new Option((k+1)+' · '+value,k)));
           select.value=file.map[key];select.setAttribute('aria-label',sideName(i)+' · '+wrap.textContent);
-          select.onchange=()=>{file.map[key]=Number(select.value);rebuild()};
+          const mark=()=>{if(key!=='title')select.setAttribute('aria-invalid',String(file.map[key]<0))};
+          mark();select.onchange=()=>{file.map[key]=Number(select.value);mark();rebuild()};
           wrap.append(select);group.append(wrap);
         }
       }
@@ -137,7 +144,13 @@
       const [code,line]=msg.split(':');
       return sideName(i)+' · '+(copy[code]?t(code):t('failed'))+(Number(line)?' '+line:'');
     }).filter(Boolean);
-    if(error)warnings.push(copy[error]?t(error):t('failed'));
+    if(error==='mapping'){
+      source.forEach((file,i)=>{
+        const uncertain=file.ambiguous.filter(k=>k!=='title'&&file.map[k]<0);
+        if(uncertain.length)warnings.push([sideName(i),uncertain.map(t).join(', '),t('multi')].join(' · '));
+      });
+    }
+    if(error&&!warnings.length)warnings.push(copy[error]?t(error):t('failed'));
     $('warn').textContent=warnings.join(' · ');$('warn').hidden=!warnings.length;
     const totals={all:results.length};
     for(const row of results)totals[row.state]=(totals[row.state]||0)+1;

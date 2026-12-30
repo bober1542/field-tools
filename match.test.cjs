@@ -129,3 +129,46 @@ test('accepts 50,000 records and rejects larger tables', () => {
   assert.throws(()=>parse('sku,price\n'+body+'\nextra,12'),/rows/);
   assert.throws(()=>parse('a,'.repeat(256)+'b\n'),/cells/);
 });
+test('repeated price headers require a numbered choice before comparing or exporting', () => {
+  const prior=parse('SKU,Price\n007,25.00');
+  const current=parse('SKU,Price,Price\n007,25.00,32.00');
+  assert.equal(current.map.price,-1);
+  assert.throws(()=>compare(prior,current),/mapping/);
+  assert.throws(()=>compare(current,prior),/mapping/);
+  current.map.price=2;
+  const result=compare(prior,current);
+  assert.equal(result[0].diff,700);
+  assert.equal(result[0].state,'changed');
+  assert.deepEqual(parse(csv(result)).rows[0].slice(4,7),['25.00','32.00','7']);
+  current.map.price=1;
+  assert.equal(compare(prior,current)[0].state,'same');
+});
+test('ties across aliases and header case never depend on input order', () => {
+  for(const headers of ['Price,price','Unit_Price,retail','cost,price','Цена,Price','цена,Цена за штуку']){
+    const file=parse('SKU,'+headers+'\n08,51,37');
+    assert.equal(file.map.price,-1,headers);
+    assert.throws(()=>compare(file,file),/mapping/);
+  }
+  for(const headers of ['sku,SKU','SKU,Артикул','Code,product_id']){
+    const file=parse(headers+',Price\n08,12,98');
+    assert.equal(file.map.sku,-1,headers);
+    assert.throws(()=>compare(file,file),/mapping/);
+  }
+});
+test('an optional name with two candidates stays empty until selected', () => {
+  const file=parse('SKU,Product,Name,Price\n14,A,B,28');
+  assert.equal(file.map.title,-1);
+  assert.equal(compare(file,file)[0].name,'');
+  file.map.title=2;
+  assert.equal(compare(file,file)[0].name,'B');
+});
+test('RUB follows the same unit rules as USD and EUR, also after manual mapping', () => {
+  const prior=parse('Артикул,Цена RUB\n007,25');
+  const two=parse('SKU,price USD,Price RUB\n007,31,34');
+  assert.equal(prior.map.price,1);
+  assert.equal(two.map.price,-1);
+  two.map.price=1;
+  assert.throws(()=>compare(prior,two),/currency/);
+  two.map.price=2;
+  assert.equal(compare(prior,two)[0].diff,900);
+});

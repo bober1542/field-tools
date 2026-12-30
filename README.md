@@ -24,6 +24,7 @@ SKU;Product;Price
 ```
 
 - Each file can contain up to 8 MB, 50,000 data records, 256 columns and 550,000 cells. Export Excel workbooks to CSV first.
+- [Try the two-price example](./columns/). When multiple prices or identifiers match, select the correct column by number. An explicit SKU takes priority over a generic ID. An ambiguous optional name stays blank until selected.
 - Identifiers retain their leading zeroes. They are trimmed and case-sensitive by default. If your catalog uses inconsistent capitalization, enable **Ignore SKU letter case**.
 - Use one currency and the same unit of measure throughout. The tool handles nonnegative prices with up to two decimals. It detects conflicting USD, EUR and RUB markers. It cannot infer missing units or convert currencies.
 - Only price changes affect a matched item's status. A renamed item at the same price is unchanged. Ambiguous values such as `1,234` require review.
