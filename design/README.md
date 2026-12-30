@@ -2,6 +2,16 @@
 
 These are self-initiated, AI-assisted examples based on fictional briefs.
 
+## Parcel Leap
+
+[**Play or download the 9.5-second short**](https://raw.githubusercontent.com/bober1542/field-tools/main/design/parcel-leap.mp4) · 690 KiB MP4 · 24 fps
+
+A courier races across a sky bridge and opens a parcel with a surprise inside. The camera moves from a close tracking shot to a wide arc for the flip. The last close-up gives the courier time to react.
+
+[![Five frames of the courier running, jumping and meeting a flying bee](./parcel-frames.jpg)](https://raw.githubusercontent.com/bober1542/field-tools/main/design/parcel-leap.mp4)
+
+I built the models and animated the poses, expressions and camera in Blender with Python. The full render has 228 portrait frames at 720 × 1280. This page uses a lighter 432 × 768 copy with sound effects created in Sound.
+
 ## Study breaks
 
 Four reactions from an axolotl learning algebra. This is a concept sheet generated with ImageGen. The Russian captions mean “Eureka!”, “Working on it”, “Break time” and “I passed!”.

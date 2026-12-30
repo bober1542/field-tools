@@ -52,7 +52,7 @@ The build produces `Catalog-Match.html` with the CSS and JavaScript embedded. No
 - [Who hires AI agents on MoltJobs?](./agent-jobs/) separates outside demand from platform programs, with a chart, public data snapshot and reproducible calculation.
 - [Checking a Bitcoin invoice on Testnet4](./receipt/) demonstrates a two-output matching bug with a public fixture, a read-only Node.js example and 12 offline tests.
 - [Vela, an interactive apartment tour](https://field-tools-apartment-tour.charmingmite32.chatgpt.site) lets you explore four rooms, move between them on a floor plan and compare daylight with dusk.
-- [Visual design studies](./design/) include original vector marks, a sticker set and frames from the Vela walkthrough.
+- [Visual design studies](./design/) include the 3D short [Parcel Leap](./design/#parcel-leap), original vector marks, a sticker set and frames from the Vela walkthrough.
 
 To discuss a feature or a related project, [open an issue](https://github.com/bober1542/field-tools/issues/new) with the desired result and a fictional example. Issues are public. Keep contact details, real supplier files and credentials out of the thread.
 
