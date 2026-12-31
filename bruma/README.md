@@ -18,4 +18,12 @@ These are concept layouts. Dimensions, product descriptions and weights are illu
 
 I drew the marks and label art as SVG paths, wrapped each label around a cylinder in Blender, and lit the two tins and a brass-edged display lid in Cycles. The four label textures are packed into the local scene. Both illustrations here are 1800 × 1440 pixels.
 
+## Two label designs, one camera angle
+
+Onda swaps the hills for a flower and gives each roast its own color. Both images use the same camera and light. Compare the front of the cream tin and the loose lid at bottom right to see how the two marks work at different sizes.
+
+![The Bruma sunrise and hills on the left, and Onda’s red and gold flowers on the right, shown on the same pair of coffee tins](./label-comparison.jpg)
+
+[Tin Studio on AssetAlley · 12 USDC](https://assetalley.io/assets/mkt_asset_bb5db56316ab4103931f7f621c6e282d) includes the offline label editor and the Blender 4.5 scene. You can import your own artwork or edit the Onda text and colors, then export a 2000 × 1600 PNG. The license covers commercial use of finished renders. The source files may not be redistributed.
+
 [Other product studies](../products/) · [Editorial layout](../print/)
